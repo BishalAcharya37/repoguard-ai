@@ -1,0 +1,23 @@
+# env
+.env
+.env.*
+!.env.example
+
+# node
+node_modules/
+dist/
+.next/
+.turbo/
+npm-debug.log*
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# os / editor
+.DS_Store
+.idea/
+.vscode/
