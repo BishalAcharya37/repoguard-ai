@@ -4,6 +4,15 @@ langgraph
 langchain-groq
 langchain-google-genai
 pydantic
+pydantic-settings
 arq
 asyncpg
-python-dotenv
+httpx
+structlog
+prometheus-client
+
+[dev]
+pytest
+pytest-asyncio
+ruff
+mypy
