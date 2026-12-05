@@ -1,0 +1,15 @@
+diff --git a/src/format.ts b/src/format.ts
+new file mode 100644
+--- /dev/null
++++ b/src/format.ts
+@@ -0,0 +1,10 @@
++export function formatCurrency(cents: number, currency = 'USD'): string {
++  return new Intl.NumberFormat('en-US', {
++    style: 'currency',
++    currency,
++  }).format(cents / 100);
++}
++
++export function clamp(value: number, min: number, max: number): number {
++  return Math.min(Math.max(value, min), max);
++}

@@ -1,0 +1,17 @@
+diff --git a/src/stock.ts b/src/stock.ts
+new file mode 100644
+--- /dev/null
++++ b/src/stock.ts
+@@ -0,0 +1,12 @@
++import { db } from './db';
++
++export async function reserveStock(productId: string, qty: number) {
++  const product = await db.product.findUnique({ where: { id: productId } });
++  if (!product || product.stock < qty) {
++    throw new Error('out of stock');
++  }
++  await db.product.update({
++    where: { id: productId },
++    data: { stock: product.stock - qty },
++  });
++}

@@ -1,0 +1,16 @@
+diff --git a/src/preview.ts b/src/preview.ts
+new file mode 100644
+--- /dev/null
++++ b/src/preview.ts
+@@ -0,0 +1,11 @@
++import axios from 'axios';
++
++export async function fetchPreview(req: { query: { url: string } }) {
++  const response = await axios.get(req.query.url);
++  return { title: extractTitle(response.data) };
++}
++
++function extractTitle(html: string): string {
++  const match = html.match(/<title>(.*?)<\/title>/i);
++  return match ? match[1] : '';
++}

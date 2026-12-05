@@ -1,0 +1,145 @@
+{
+  "summary": {
+    "cases": 13,
+    "bugs": 8,
+    "caught": 6,
+    "recall": 0.75,
+    "false_positives": 0,
+    "false_positives_per_diff": 0.0,
+    "critical_on_clean": 0,
+    "verifier_dropped": 2,
+    "errors": 0
+  },
+  "cases": [
+    {
+      "name": "01_sql_injection",
+      "bugs": 1,
+      "caught": 1,
+      "false_positives": 0,
+      "critical_on_clean": 0,
+      "dropped": 0,
+      "error": null,
+      "fp_details": []
+    },
+    {
+      "name": "02_race_condition",
+      "bugs": 1,
+      "caught": 1,
+      "false_positives": 0,
+      "critical_on_clean": 0,
+      "dropped": 0,
+      "error": null,
+      "fp_details": []
+    },
+    {
+      "name": "03_missing_await",
+      "bugs": 1,
+      "caught": 1,
+      "false_positives": 0,
+      "critical_on_clean": 0,
+      "dropped": 0,
+      "error": null,
+      "fp_details": []
+    },
+    {
+      "name": "04_ssrf",
+      "bugs": 1,
+      "caught": 1,
+      "false_positives": 0,
+      "critical_on_clean": 0,
+      "dropped": 0,
+      "error": null,
+      "fp_details": []
+    },
+    {
+      "name": "05_clean_transaction",
+      "bugs": 0,
+      "caught": 0,
+      "false_positives": 0,
+      "critical_on_clean": 0,
+      "dropped": 1,
+      "error": null,
+      "fp_details": []
+    },
+    {
+      "name": "06_clean_helpers",
+      "bugs": 0,
+      "caught": 0,
+      "false_positives": 0,
+      "critical_on_clean": 0,
+      "dropped": 0,
+      "error": null,
+      "fp_details": []
+    },
+    {
+      "name": "07_missing_transaction",
+      "bugs": 1,
+      "caught": 0,
+      "false_positives": 0,
+      "critical_on_clean": 0,
+      "dropped": 1,
+      "error": null,
+      "fp_details": []
+    },
+    {
+      "name": "08_unhandled_promise",
+      "bugs": 1,
+      "caught": 1,
+      "false_positives": 0,
+      "critical_on_clean": 0,
+      "dropped": 0,
+      "error": null,
+      "fp_details": []
+    },
+    {
+      "name": "09_webhook_not_idempotent",
+      "bugs": 1,
+      "caught": 0,
+      "false_positives": 0,
+      "critical_on_clean": 0,
+      "dropped": 0,
+      "error": null,
+      "fp_details": []
+    },
+    {
+      "name": "10_hardcoded_secret",
+      "bugs": 1,
+      "caught": 1,
+      "false_positives": 0,
+      "critical_on_clean": 0,
+      "dropped": 0,
+      "error": null,
+      "fp_details": []
+    },
+    {
+      "name": "11_clean_parameterized",
+      "bugs": 0,
+      "caught": 0,
+      "false_positives": 0,
+      "critical_on_clean": 0,
+      "dropped": 0,
+      "error": null,
+      "fp_details": []
+    },
+    {
+      "name": "12_clean_awaited",
+      "bugs": 0,
+      "caught": 0,
+      "false_positives": 0,
+      "critical_on_clean": 0,
+      "dropped": 0,
+      "error": null,
+      "fp_details": []
+    },
+    {
+      "name": "13_clean_allowlist",
+      "bugs": 0,
+      "caught": 0,
+      "false_positives": 0,
+      "critical_on_clean": 0,
+      "dropped": 0,
+      "error": null,
+      "fp_details": []
+    }
+  ]
+}

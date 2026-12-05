@@ -1,0 +1,13 @@
+diff --git a/src/webhooks.ts b/src/webhooks.ts
+new file mode 100644
+--- /dev/null
++++ b/src/webhooks.ts
+@@ -0,0 +1,8 @@
++import { db } from './db';
++
++export async function handlePaymentWebhook(event: { id: string; userId: string; amount: number }) {
++  await db.wallet.update({
++    where: { userId: event.userId },
++    data: { balance: { increment: event.amount } },
++  });
++}

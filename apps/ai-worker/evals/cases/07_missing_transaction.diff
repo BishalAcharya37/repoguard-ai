@@ -1,0 +1,15 @@
+diff --git a/src/orders.ts b/src/orders.ts
+new file mode 100644
+--- /dev/null
++++ b/src/orders.ts
+@@ -0,0 +1,10 @@
++import { db } from './db';
++
++export async function placeOrder(userId: string, items: { sku: string; qty: number }[]) {
++  const order = await db.order.create({ data: { userId } });
++  for (const item of items) {
++    await db.orderItem.create({ data: { orderId: order.id, ...item } });
++  }
++  await db.cart.deleteMany({ where: { userId } });
++  return order;
++}

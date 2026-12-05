@@ -1,0 +1,14 @@
+diff --git a/src/users.ts b/src/users.ts
+new file mode 100644
+--- /dev/null
++++ b/src/users.ts
+@@ -0,0 +1,9 @@
++import { db } from './db';
++import { mailer } from './mailer';
++
++export async function createUser(email: string) {
++  const user = await db.user.create({ data: { email } });
++  mailer.sendWelcome(user.email);
++  db.auditLog.create({ data: { userId: user.id, action: 'CREATED' } });
++  return user;
++}

@@ -1,0 +1,1 @@
+{"bugs": [{"file_path": "src/stock.ts", "line_start": 4, "line_end": 11, "category": "CONCURRENCY"}]}
