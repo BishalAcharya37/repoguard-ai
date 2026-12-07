@@ -11,6 +11,12 @@ class Settings(BaseSettings):
     gemini_model: str = "gemini-3.5-flash-lite"
     max_diff_chars: int = 15000
 
+    # Optional so the evals and unit tests still run without a database.
+    # The worker checks them at startup (main.py), not here.
+    database_url: str | None = None
+    redis_url: str = "redis://localhost:6379"
+    internal_secret: SecretStr | None = None
+
 
 def get_settings() -> Settings:
     return Settings()

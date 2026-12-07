@@ -1,21 +1,12 @@
-# Local infra only for now (Postgres + Redis).
-# api + ai-worker services get added on Day 2 / Day 4.
 services:
-  postgres:
-    image: postgres:16
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER:-repoguard}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-repoguard}
-      POSTGRES_DB: ${POSTGRES_DB:-repoguard}
-    ports:
-      - "5432:5432"
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-
   redis:
-    image: redis:7
+    image: redis:7-alpine
+    container_name: repoguard-redis
     ports:
       - "6379:6379"
-
-volumes:
-  pgdata:
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped

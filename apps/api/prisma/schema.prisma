@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum JobStatus {
+  QUEUED
+  FETCHING_DIFF
+  ANALYZING
+  VERIFYING
+  COMPLETED
+  FAILED
+}
+
+enum Severity {
+  CRITICAL
+  HIGH
+  MEDIUM
+}
+
+enum Category {
+  SECURITY
+  CONCURRENCY
+  RELIABILITY
+}
+
+model User {
+  id         String     @id @default(uuid())
+  githubId   String     @unique
+  username   String
+  avatarUrl  String?
+  apiKeyHash String?    @unique
+  createdAt  DateTime   @default(now())
+  jobs       AuditJob[]
+}
+
+model AuditJob {
+  id        String    @id @default(uuid())
+  userId    String?
+  user      User?     @relation(fields: [userId], references: [id])
+  repoName  String
+  prNumber  Int
+  prUrl     String
+  status    JobStatus @default(QUEUED)
+  riskScore Int?
+  summary   String?
+  error     String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  findings  Finding[]
+
+  @@index([userId, createdAt])
+}
+
+model Finding {
+  id           String   @id @default(uuid())
+  jobId        String
+  job          AuditJob @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  filePath     String
+  lineNumber   Int
+  severity     Severity
+  category     Category
+  title        String
+  explanation  String
+  suggestedFix String
+  createdAt    DateTime @default(now())
+
+  @@index([jobId])
+}

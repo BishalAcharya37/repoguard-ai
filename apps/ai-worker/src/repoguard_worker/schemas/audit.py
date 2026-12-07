@@ -35,3 +35,13 @@ class AuditRequest(BaseModel):
     diff: str
     repo_name: str | None = None
     pr_number: int | None = None
+    
+    
+
+class JobRequest(BaseModel):
+    """Body of POST /internal/jobs, sent by NestJS."""
+
+    job_id: str
+    diff: str
+    repo_name: str
+    pr_number: int
