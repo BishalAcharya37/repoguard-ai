@@ -43,6 +43,8 @@ model AuditJob {
   id        String    @id @default(uuid())
   userId    String?
   user      User?     @relation(fields: [userId], references: [id])
+    apiKeyId String?
+  apiKey   ApiKey? @relation(fields: [apiKeyId], references: [id])
   repoName  String
   prNumber  Int
   prUrl     String
@@ -71,4 +73,13 @@ model Finding {
   createdAt    DateTime @default(now())
 
   @@index([jobId])
+}
+
+model ApiKey {
+  id         String    @id @default(uuid())
+  keyHash    String    @unique
+  prefix     String
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+  jobs       AuditJob[]
 }

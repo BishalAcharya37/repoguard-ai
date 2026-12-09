@@ -38,6 +38,7 @@ class AuditRequest(BaseModel):
     
     
 
+
 class JobRequest(BaseModel):
     """Body of POST /internal/jobs, sent by NestJS."""
 
@@ -45,3 +46,13 @@ class JobRequest(BaseModel):
     diff: str
     repo_name: str
     pr_number: int
+    
+    
+
+
+class AuditResponse(BaseModel):
+    """Body returned by POST /internal/audit-sync."""
+
+    report: AuditReport
+    dropped: int
+    cached: bool
