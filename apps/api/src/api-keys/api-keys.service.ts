@@ -16,4 +16,32 @@ export class ApiKeysService {
     });
     return { ...record, key };
   }
+
+  /** The latest audits made with this key. BLOCKED means at least one CRITICAL finding. */
+  async listAudits(apiKeyId: string) {
+    const jobs = await this.prisma.auditJob.findMany({
+      where: { apiKeyId },
+      orderBy: { createdAt: 'desc' },
+      take: 50,
+      select: {
+        id: true,
+        repoName: true,
+        prNumber: true,
+        prUrl: true,
+        status: true,
+        riskScore: true,
+        summary: true,
+        createdAt: true,
+        findings: {
+          where: { severity: 'CRITICAL' },
+          select: { id: true },
+        },
+      },
+    });
+
+    return jobs.map(({ findings, ...job }) => ({
+      ...job,
+      blocked: findings.length > 0,
+    }));
+  }
 }
