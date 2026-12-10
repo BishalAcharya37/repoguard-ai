@@ -3,6 +3,7 @@ from typing import Any, ClassVar
 from arq.connections import RedisSettings
 
 from repoguard_worker.config import get_settings
+from repoguard_worker.core.logging import configure_logging
 from repoguard_worker.db.pool import create_pool
 from repoguard_worker.graph.builder import build_graph
 from repoguard_worker.llm.providers import build_llms
@@ -13,6 +14,7 @@ from repoguard_worker.workers.tasks import run_audit
 
 
 async def startup(ctx: dict[str, Any]) -> None:
+    configure_logging()
     settings = get_settings()
     pool = await create_pool(settings)
     graph = build_graph(build_llms(settings), settings.max_diff_chars)
