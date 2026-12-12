@@ -15,3 +15,4 @@ new file mode 100644
 +  const res = await axios.get(url.toString(), { timeout: 5000 });
 +  return res.data;
 +}
+
