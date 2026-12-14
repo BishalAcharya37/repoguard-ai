@@ -21,11 +21,12 @@ export const HOW_IT_WORKS = [
 export const EVAL_SUMMARY = {
   cases: 13,
   bugs: 8,
-  caught: 6,
-  recallPercent: 75,
-  falsePositivesPerDiff: 0,
+  caught: 7,
+  recallPercent: 87.5,
+  falsePositives: 2,
+  falsePositivesPerDiff: 0.15,
   criticalOnClean: 0,
-  verifierDropped: 2,
+  verifierDropped: 0,
 } as const;
 
 export interface EvalCase {
@@ -39,7 +40,7 @@ export const EVAL_CASES: EvalCase[] = [
   { name: 'Race condition', kind: 'bug', passed: true },
   { name: 'Missing await', kind: 'bug', passed: true },
   { name: 'SSRF', kind: 'bug', passed: true },
-  { name: 'Missing transaction', kind: 'bug', passed: false },
+  { name: 'Missing transaction', kind: 'bug', passed: true },
   { name: 'Unhandled promise', kind: 'bug', passed: true },
   { name: 'Webhook not idempotent', kind: 'bug', passed: false },
   { name: 'Hardcoded secret', kind: 'bug', passed: true },

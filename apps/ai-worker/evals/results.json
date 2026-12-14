@@ -2,12 +2,12 @@
   "summary": {
     "cases": 13,
     "bugs": 8,
-    "caught": 6,
-    "recall": 0.75,
-    "false_positives": 0,
-    "false_positives_per_diff": 0.0,
+    "caught": 7,
+    "recall": 0.875,
+    "false_positives": 2,
+    "false_positives_per_diff": 0.15,
     "critical_on_clean": 0,
-    "verifier_dropped": 2,
+    "verifier_dropped": 0,
     "errors": 0
   },
   "cases": [
@@ -45,11 +45,13 @@
       "name": "04_ssrf",
       "bugs": 1,
       "caught": 1,
-      "false_positives": 0,
+      "false_positives": 1,
       "critical_on_clean": 0,
       "dropped": 0,
       "error": null,
-      "fp_details": []
+      "fp_details": [
+        "MEDIUM RELIABILITY src/preview.ts:4 Missing timeout on outbound HTTP request"
+      ]
     },
     {
       "name": "05_clean_transaction",
@@ -57,7 +59,7 @@
       "caught": 0,
       "false_positives": 0,
       "critical_on_clean": 0,
-      "dropped": 1,
+      "dropped": 0,
       "error": null,
       "fp_details": []
     },
@@ -74,10 +76,10 @@
     {
       "name": "07_missing_transaction",
       "bugs": 1,
-      "caught": 0,
+      "caught": 1,
       "false_positives": 0,
       "critical_on_clean": 0,
-      "dropped": 1,
+      "dropped": 0,
       "error": null,
       "fp_details": []
     },
@@ -95,11 +97,13 @@
       "name": "09_webhook_not_idempotent",
       "bugs": 1,
       "caught": 0,
-      "false_positives": 0,
+      "false_positives": 1,
       "critical_on_clean": 0,
       "dropped": 0,
       "error": null,
-      "fp_details": []
+      "fp_details": [
+        "HIGH SECURITY src/webhooks.ts:6 Unvalidated amount allows negative balance updates"
+      ]
     },
     {
       "name": "10_hardcoded_secret",

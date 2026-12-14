@@ -10,7 +10,7 @@ const STATS = [
   {
     label: 'False positives per diff',
     value: String(EVAL_SUMMARY.falsePositivesPerDiff),
-    hint: 'on clean and buggy diffs',
+    hint: `${EVAL_SUMMARY.falsePositives} in total, none on clean diffs`,
   },
   {
     label: 'CRITICAL on clean diffs',
@@ -24,14 +24,20 @@ const STATS = [
   },
 ];
 
+const MISSED = EVAL_CASES.filter((c) => c.kind === 'bug' && !c.passed).length;
+
 export function EvalResults() {
   return (
     <section className="mx-auto w-full max-w-3xl px-4 py-12">
       <h2 className="text-2xl font-semibold">Eval results</h2>
       <p className="mt-2 text-sm text-zinc-400">
         Measured on {EVAL_SUMMARY.cases} test diffs: {EVAL_SUMMARY.bugs} with a
-        known bug and the rest clean. Two bugs were missed, and they are shown
-        below.
+        known bug and the rest clean.{' '}
+        {MISSED === 0
+          ? 'No bug was missed.'
+          : `${MISSED} ${MISSED === 1 ? 'bug was' : 'bugs were'} missed, and ${
+              MISSED === 1 ? 'it is' : 'they are'
+            } shown below.`}
       </p>
 
       <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
