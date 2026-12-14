@@ -1,0 +1,56 @@
+name: RepoGuard
+on: pull_request
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    env:
+      API_URL: ${{ vars.REPOGUARD_API_URL }}
+      WORKER_URL: ${{ vars.REPOGUARD_WORKER_URL }}
+    steps:
+      - name: Check configuration
+        run: |
+          if [ -z "$API_URL" ]; then echo "Set the REPOGUARD_API_URL repository variable"; exit 1; fi
+          if [ -z "${{ secrets.REPOGUARD_API_KEY }}" ]; then echo "Set the REPOGUARD_API_KEY repository secret"; exit 1; fi
+
+      - name: Wake up API and worker (Render free tier)
+        run: |
+          curl -sf --retry 8 --retry-delay 15 --retry-all-errors --max-time 60 "$API_URL/health"
+          if [ -n "$WORKER_URL" ]; then
+            curl -sf --retry 8 --retry-delay 15 --retry-all-errors --max-time 60 "$WORKER_URL/health"
+          fi
+
+      - name: Audit pull request
+        id: audit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOGUARD_KEY: ${{ secrets.REPOGUARD_API_KEY }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          curl -s -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.v3.diff" "https://api.github.com/repos/$REPO/pulls/$PR" -o pr.diff
+          jq -n --rawfile diff pr.diff --arg repo "$REPO" --argjson pr "$PR" '{diff: $diff, repoName: $repo, prNumber: $pr}' > body.json
+          STATUS=$(curl -s --max-time 300 -o result.json -w "%{http_code}" -X POST "$API_URL/v1/ci/audit" -H "Authorization: Bearer $REPOGUARD_KEY" -H "Content-Type: application/json" -d @body.json)
+          cat result.json
+          echo "status=$STATUS" >> "$GITHUB_OUTPUT"
+
+      - name: Comment on the PR
+        if: steps.audit.outputs.status == '200' || steps.audit.outputs.status == '422'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          jq -r '"### RepoGuard AI: " + (if .blocked then "BLOCKED" else "PASS" end) + "\n\nRisk score: \(.riskScore)/100\n\n\(.summary)\n\n" + (if (.findings | length) == 0 then "No verified issues found." else (.findings | map("- **\(.severity)** `\(.filePath):\(.lineNumber)` \(.title)\n  - Fix: \(.suggestedFix)") | join("\n")) end)' result.json > comment.md
+          gh pr comment "$PR" --repo "$REPO" --body-file comment.md || true
+
+      - name: Enforce result
+        env:
+          STATUS: ${{ steps.audit.outputs.status }}
+        run: |
+          if [ "$STATUS" = "422" ]; then echo "RepoGuard found a CRITICAL issue"; exit 1; fi
+          if [ "$STATUS" != "200" ]; then echo "RepoGuard error $STATUS"; exit 1; fi
