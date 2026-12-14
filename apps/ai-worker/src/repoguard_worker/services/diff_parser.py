@@ -75,6 +75,58 @@ def parse_diff(diff: str) -> dict[str, FileDiff]:
     return files
 
 
+def annotate_diff(diff: str) -> str:
+    """Prefix every added/context line with its real new-file line number.
+
+    The LLM copies the number instead of counting lines itself. Removed lines get
+    no number. A "=== FILE: <path> ===" marker is added before each hunk so the
+    model can copy the exact path. The original diff is still what the verifier
+    checks, so this only helps accuracy and never loosens verification.
+    """
+    out: list[str] = []
+    path = ""
+    old_left = 0
+    new_left = 0
+    new_line = 0
+
+    for line in diff.splitlines():
+        if old_left > 0 or new_left > 0:
+            tag = line[:1]
+            if tag == "+":
+                out.append(f"{new_line:>5} {line}")
+                new_line += 1
+                new_left -= 1
+            elif tag == "-":
+                out.append(f"{'':>5} {line}")
+                old_left -= 1
+            elif tag == "\\":
+                out.append(f"{'':>5} {line}")
+            else:  # context line
+                out.append(f"{new_line:>5} {line}")
+                new_line += 1
+                old_left -= 1
+                new_left -= 1
+            continue
+
+        header = _GIT_HEADER.match(line)
+        if header:
+            path = header.group(2)
+        elif line.startswith("rename to "):
+            path = line[len("rename to ") :]
+        elif line.startswith("+++ b/"):
+            path = line[len("+++ b/") :]
+        else:
+            hunk = _HUNK.match(line)
+            if hunk:
+                old_left = int(hunk.group(1)) if hunk.group(1) is not None else 1
+                new_line = int(hunk.group(2))
+                new_left = int(hunk.group(3)) if hunk.group(3) is not None else 1
+                out.append(f"=== FILE: {path} ===")
+        out.append(line)
+
+    return "\n".join(out)
+
+
 def line_in_diff(
     files: dict[str, FileDiff],
     file_path: str,
