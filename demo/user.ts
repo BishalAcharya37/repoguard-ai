@@ -1,3 +1,4 @@
+// demo: intentionally vulnerable code for RepoGuard
 import { db } from './db';
 
 export async function findUser(name: string) {
